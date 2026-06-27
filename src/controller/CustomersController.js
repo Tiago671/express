@@ -33,13 +33,13 @@ class CustomersController {
 
     async update(req, res){
         const { id } = req.params
-        const { ...customer } = req.body
+        const { ...customerContent } = req.body
         const customer = await prisma.customer.update({
             where: {
                 id
             },
             data: {
-                ...customer
+                ...customerContent
             }
         }) 
 
