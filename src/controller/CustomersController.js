@@ -2,19 +2,27 @@ import { prisma } from '../../lib/prisma.ts'
 class CustomersController {
 
     async showAll(req, res){
-        const customers = await prisma.customer.findMany()
+        const { name} = req.query
+        const customer = await prisma.customer.findMany({
+            where :{
+                name: {
+                    contains: name
+                }                
+            }
+        })
         let status = customers ? 200 : 400
 
         return res.json(customers).status(status)
     }
     async showUnique(req, res){
         const customerId = parseInt(req.params.id)
+
         const customer = await prisma.customer.findUnique({
             where: {
                 id: customerId
             }
         })
-        let status = customers ? 200 : 400
+        let status = customer ? 200 : 400
         return res.json(customer).status(status)
         
     }
@@ -24,7 +32,7 @@ class CustomersController {
         const customer = await prisma.customer.create({
             data: {
                 name,
-                email
+                email,
             }
         })
         let status = customers ? 201 : 400
@@ -32,11 +40,11 @@ class CustomersController {
     }
 
     async update(req, res){
-        const { id } = req.params
+        const customerId = parseInt(req.params.id)
         const { ...customerContent } = req.body
         const customer = await prisma.customer.update({
             where: {
-                id
+                id: customerId
             },
             data: {
                 ...customerContent
@@ -48,12 +56,15 @@ class CustomersController {
     }
 
     async destroy(req, res){
-        const {id} = req.params
+        const customerId = parseInt(req.params.id)
         const customer = await prisma.customer.delete({
             where: {
-                id
-            }
+                id: customerId,
+            },
+            
+
         })
+
         let status = customers ? 200 : 400
         res.json(customer).status(status)
     }
