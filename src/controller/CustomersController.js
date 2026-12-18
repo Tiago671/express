@@ -36,7 +36,7 @@ class CustomersController {
 
         const schema = z.object({
             name: z.string(),
-            email: z.string().email()
+            email: z.email()
         })
 
         if(!(await schema.safeParse({ name, email }).success)) {
@@ -57,7 +57,7 @@ class CustomersController {
 
         const schema = z.object({
             name: z.string(),
-            email: z.string().email()
+            email: z.email()
         })
 
         if(!(await schema.safeParse(req.body).success)) {
